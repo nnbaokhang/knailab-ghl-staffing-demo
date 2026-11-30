@@ -12,12 +12,11 @@ python app.py
 Open http://127.0.0.1:8080. The database is created on first run. Stop the app and delete `demo.db` to reset. Use synthetic data only. For protected HTTPS deployment, see `DEPLOYMENT.md`.
 
 ## Five-minute demonstration
-1. Leave workflows on hold; dry-run the sample Sheets CSV (2 new, 1 duplicate). Import and verify no nurture actions.
-2. Enable simulated workflows. Load sample leads or create a new Meta lead with consent; verify campaign/ad set and round-robin sales pod.
-3. Submit the same email again and confirm only one contact and one nurture action.
-4. Book a discovery appointment, simulate an Apollo call and RingCentral SMS, then mark attended. Confirm setter and closer stay separately attributed.
-5. Set stage to Agreement sent, then click signed. Verify Closed won and one ClickUp onboarding action.
-6. Show funnel and per-pod reporting. Demonstrate unsubscribe and no-show on another lead.
+1. Select **Run simulation**. Capture a fictional hiring inquiry in **Capture a sample lead**.
+2. Follow the single suggested action in **Selected opportunity**: book discovery, mark attended, send an agreement, then mark signed.
+3. Review the pipeline, simulated follow-up actions, and separate setter and closer attribution below the lead.
+4. Open **Advanced tools** to show the sample Sheets import dry run, duplicate prevention, and event history.
+5. Select **Hold** when finished. All contacts, messages, meetings, and outcomes in this demonstration are synthetic.
 
 ## Files
 - `crm.py`: transactional SQLite event processor, migration dry run, deduplication and simulated outbox.
