@@ -6,6 +6,7 @@ from pathlib import Path
 from threading import Lock
 from time import monotonic
 import base64
+import ipaddress
 import json
 import os
 
@@ -30,6 +31,15 @@ def allowed_request(key):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def rate_key(self):
+        if os.environ.get('DEMO_TRUST_PROXY') == 'true':
+            forwarded = self.headers.get('X-Forwarded-For', '').split(',')[0].strip()
+            try:
+                return str(ipaddress.ip_address(forwarded))
+            except ValueError:
+                pass
+        return self.client_address[0]
+
     def reply(self, status, obj, headers=None):
         data = json.dumps(obj).encode()
         self.send_response(status)
@@ -41,6 +51,9 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def authorize(self):
+        if not allowed_request(self.rate_key()):
+            self.reply(429, {'error': 'Rate limit exceeded'}, {'Retry-After': '60'})
+            return False
         password = os.environ.get('DEMO_PASSWORD', '')
         if password:
             expected = 'Basic ' + base64.b64encode(
@@ -50,9 +63,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(401, {'error': 'Authentication required'},
                            {'WWW-Authenticate': 'Basic realm="Staffing demo"'})
                 return False
-        if not allowed_request(self.client_address[0]):
-            self.reply(429, {'error': 'Rate limit exceeded'}, {'Retry-After': '60'})
-            return False
         return True
 
     def do_GET(self):

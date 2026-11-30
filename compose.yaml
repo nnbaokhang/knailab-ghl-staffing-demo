@@ -8,12 +8,21 @@ services:
       DEMO_PORT: 8080
       DEMO_DB: /data/demo.db
       DEMO_ORIGIN: https://crm-demo.knailab.com
+      DEMO_TRUST_PROXY: "true"
     ports:
-      - "127.0.0.1:18080:8080"
+      - "127.0.0.1:18081:8080"
     volumes:
       - demo-data:/data
+    networks:
+      - default
+      - caddy
     security_opt:
       - no-new-privileges:true
 
 volumes:
   demo-data:
+
+networks:
+  caddy:
+    external: true
+    name: budgetpalai_budgetpal
