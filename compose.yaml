@@ -1,0 +1,19 @@
+services:
+  staffing-demo:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DEMO_HOST: 0.0.0.0
+      DEMO_PORT: 8080
+      DEMO_DB: /data/demo.db
+      DEMO_ORIGIN: https://crm-demo.knailab.com
+    ports:
+      - "127.0.0.1:18080:8080"
+    volumes:
+      - demo-data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  demo-data:

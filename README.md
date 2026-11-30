@@ -9,7 +9,7 @@ Requires Python 3.10+; no dependencies or credentials.
 python -m unittest -v
 python app.py
 ```
-Open http://127.0.0.1:8080. The database is created on first run. Stop the app and delete `demo.db` to reset. Use synthetic data only; do not expose the server publicly.
+Open http://127.0.0.1:8080. The database is created on first run. Stop the app and delete `demo.db` to reset. Use synthetic data only. For protected HTTPS deployment, see `DEPLOYMENT.md`.
 
 ## Five-minute demonstration
 1. Leave workflows on hold; dry-run the sample Sheets CSV (2 new, 1 duplicate). Import and verify no nurture actions.
@@ -27,4 +27,4 @@ Open http://127.0.0.1:8080. The database is created on first run. Stop the app a
 - `SCREENING.md`: truthful answers to the client's questions.
 
 ## Limitations
-All integration actions are simulations; no API calls, actual email sequences, Zoom meetings, documents, phone calls or SMS are created. No GHL tenant or attached technical scope was supplied. Email is the local contact key; real migration must reconcile normalized phone, provider ID and conflicting identities. Event IDs are local/global strings rather than provider-scoped signed IDs. Appointment metrics count unique leads ever booked/attended, not appointments; the demo uses a single sample appointment ID per lead. Out-of-order events, multi-opportunity accounts, queued retries, suppression synchronization and full delivery reconciliation need production-specific implementation and testing. The local outbox is a ledger, not a delivery worker. No production authentication or authorization is provided. The native configuration plan is not an importable GHL snapshot. All UI data is synthetic.
+All integration actions are simulations; no API calls, actual email sequences, Zoom meetings, documents, phone calls or SMS are created. No GHL tenant or attached technical scope was supplied. Email is the local contact key; real migration must reconcile normalized phone, provider ID and conflicting identities. Event IDs are local/global strings rather than provider-scoped signed IDs. Appointment metrics count unique leads ever booked/attended, not appointments; the demo uses a single sample appointment ID per lead. Out-of-order events, multi-opportunity accounts, queued retries, suppression synchronization and full delivery reconciliation need production-specific implementation and testing. The local outbox is a ledger, not a delivery worker. The HTTP demo supports Basic authentication and request rate limiting for a protected synthetic-data deployment. The native configuration plan is not an importable GHL snapshot. All UI data is synthetic.
